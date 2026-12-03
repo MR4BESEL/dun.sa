@@ -8,92 +8,177 @@
 <meta property="og:title" content="دون التقنية | Dun Tech">
 <meta property="og:description" content="شركة تقنية سعودية تبني منتجات عملية. Practical technology from Saudi Arabia.">
 <meta property="og:url" content="https://dun.sa/">
-<meta name="theme-color" content="#3c7193">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1c3547">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
 <style>
-@font-face{font-family:"Dun Display";src:url(assets/DunDisplay-Regular.ttf) format("truetype");font-display:swap;unicode-range:U+0000-024F}
+@font-face{font-family:"Dun Display";src:url(assets/DunDisplay-Regular.ttf) format("truetype");font-display:swap;unicode-range:U+0041-005A,U+0061-007A}
 :root{
-  --brand:#3c7193;--brand-strong:#2e5875;--brand-deep:#1c3547;--brand-tint:#e3edf3;--sand:#b8925a;
+  --brand:#3c7193;--brand-strong:#2e5875;--brand-deep:#1c3547;--brand-tint:#e3edf3;--sand:#b8925a;--sand-light:#d2b17c;
+  --night:#0f171d;--steel-light:#8db8d3;--steel-mid:#6fa3c4;
   --surface:#fff;--surface-raised:#f4f7f9;--ink:#13202a;--ink-muted:#56656f;--line:#d6dee4;--on-brand:#fff;
-  --sans:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;--display:"Dun Display","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --sans:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  --display:"Dun Display","IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --rx:8deg;--ry:-22deg;--px:0;--py:0;
 }
 @media (prefers-color-scheme:dark){:root{
-  --brand:#6fa3c4;--brand-strong:#8db8d3;--brand-deep:#24435a;--brand-tint:#22394a;--sand:#d2b17c;
-  --surface:#0f171d;--surface-raised:#17232b;--ink:#e6edf2;--ink-muted:#98a7b1;--line:#2a3944;--on-brand:#0f171d}}
+  --brand:#6fa3c4;--brand-strong:#8db8d3;--brand-tint:#22394a;
+  --surface:#0f171d;--surface-raised:#17232b;--ink:#e6edf2;--ink-muted:#98a7b1;--line:#2a3944;--on-brand:#0f171d;
+}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:var(--brand)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--brand-strong);outline-offset:2px;border-radius:4px}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brand-strong);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 @media(min-width:720px){.wrap{padding:0 32px}}
 
-/* header */
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+/* ---------- header ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:20;color:#e6edf2;transition:background .3s,color .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+header.scrolled{background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);border-bottom-color:var(--line)}
 .bar{display:flex;align-items:center;gap:24px;height:64px}
-.brand{display:flex;align-items:center;color:var(--brand)}
-.brand svg{height:28px;width:127px}
+.brand{display:flex;align-items:center;color:var(--steel-light);transition:color .3s}
+header.scrolled .brand{color:var(--brand)}
+.brand svg{height:26px;width:118px;display:block}
 nav{display:flex;gap:24px;margin-inline-start:auto}
-nav a{color:var(--ink-muted);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--ink)}
-.lang{font:600 14px/1 var(--sans);color:var(--brand);background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
-.lang:hover{border-color:var(--brand)}
-@media(max-width:600px){nav{display:none}.lang{margin-inline-start:auto}}
+nav a{color:inherit;opacity:.78;text-decoration:none;font-size:15px}
+nav a:hover{opacity:1}
+.lang{font:600 14px/1 var(--sans);color:inherit;background:none;border:1px solid currentColor;border-radius:8px;padding:8px 12px;cursor:pointer;opacity:.85}
+.lang:hover{opacity:1}
+@media(max-width:640px){nav{display:none}.lang{margin-inline-start:auto}}
 
-/* hero */
-.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
-.hero .lockup{color:var(--brand);width:min(440px,78vw);height:auto;display:block;margin-bottom:48px}
-[dir=ltr] .hero .lockup{margin-inline-start:-4px}
-h1{font:600 clamp(32px,5vw,48px)/1.25 var(--sans);margin:0 0 16px;letter-spacing:-.01em;max-width:18em}
-.lead{font-size:18px;line-height:30px;color:var(--ink-muted);margin:0;max-width:36em}
-.cta{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--brand);color:var(--on-brand);text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px}
-.cta:hover{background:var(--brand-strong)}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 0%,#24435a 0%,var(--brand-deep) 46%,var(--night) 100%)}
+.sky i{position:absolute;display:block;width:14px;height:8px;background:var(--sand-light);clip-path:polygon(0 0,58% 0,100% 100%,42% 100%);opacity:.5;animation:twinkle 5s ease-in-out infinite}
+[dir=rtl] .sky i{transform:scaleX(-1)}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.7}}
+.dunes{position:absolute;inset:auto -6% 0 -6%;height:44%;pointer-events:none}
+.dunes>div{position:absolute;inset:0}
+.dunes svg{position:absolute;inset:auto 0 0 0;width:100%;height:100%;display:block;will-change:transform}
+.d1{transform:translate3d(calc(var(--px)*-10px),calc(var(--py)*-3px),0)}
+.d2{transform:translate3d(calc(var(--px)*-22px),calc(var(--py)*-6px),0)}
+.d3{transform:translate3d(calc(var(--px)*-40px),calc(var(--py)*-10px),0)}
+.hero .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1fr;gap:28px;align-items:center;padding-top:96px;padding-bottom:120px}
+@media(min-width:900px){.hero .wrap{grid-template-columns:1.15fr .85fr;gap:48px;padding-bottom:150px}}
+.hero-art{display:flex;justify-content:center;perspective:1100px;order:-1}
+@media(min-width:900px){.hero-art{order:0}}
+.float{animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-8px)}50%{transform:translateY(8px)}}
+.mark3d{position:relative;width:min(340px,58vw);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease-out}
+.mark3d svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mark3d .shadow{position:absolute;inset:auto 8% -16% 8%;height:14%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);transform:translateZ(-60px) rotateX(70deg);filter:blur(6px)}
+h1{margin:0 0 20px;font-weight:600;font-family:var(--sans);font-size:clamp(34px,5.2vw,58px);line-height:1.3;max-width:14em}
+html[lang=en] h1{font-family:var(--display);font-weight:400;letter-spacing:.02em;line-height:1.12;font-size:clamp(34px,5.4vw,62px)}
+.lead{margin:0;font-size:18px;line-height:32px;color:#a9c3d4;max-width:34em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 16px/1 var(--sans);text-decoration:none;padding:14px 24px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.btn.primary{background:var(--steel-mid);color:#0f171d}
+.btn.primary:hover{background:var(--steel-light);transform:translateY(-1px)}
+.btn.ghost{color:#e6edf2;border-color:rgba(230,237,242,.35)}
+.btn.ghost:hover{border-color:#e6edf2}
 
-/* sections */
-section{padding:72px 0}
-.kicker{font:400 13px/1 var(--display);letter-spacing:.08em;color:var(--brand);margin:0 0 12px;text-transform:uppercase}
-[dir=rtl] .kicker{font-family:var(--sans);font-weight:600;letter-spacing:0;font-size:14px}
-h2{font:600 28px/36px var(--sans);margin:0 0 32px}
+/* ---------- sections ---------- */
+section{padding:88px 0;position:relative}
+h2{margin:0 0 12px;font:600 clamp(26px,3.4vw,36px)/1.35 var(--sans)}
+html[lang=en] h2{font-family:var(--display);font-weight:400;letter-spacing:.03em}
+.sub{margin:0 0 40px;color:var(--ink-muted);max-width:40em}
 
-/* products */
-.grid{display:grid;gap:24px;grid-template-columns:1fr}
-@media(min-width:820px){.grid{grid-template-columns:1.4fr 1fr}}
-.card{background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:24px}
-@media(min-width:720px){.card{padding:32px}}
-.card h3{font:600 22px/30px var(--sans);margin:0 0 4px}
-.card .sub{color:var(--ink-muted);margin:0 0 16px}
-.card p{margin:0}
-.featured{background:var(--brand-deep);border-color:var(--brand-deep);color:#e6edf2}
-.featured .sub{color:#a9c3d4}
-.featured ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
-.featured li{display:flex;gap:12px;align-items:flex-start}
-.featured li::before{content:"";flex:none;width:14px;height:8px;margin-top:9px;background:var(--sand);clip-path:polygon(0 0,60% 0,100% 100%,40% 100%)}
-[dir=rtl] .featured li::before{transform:scaleX(-1)}
-.tag{display:inline-block;font:600 12px/1 var(--sans);padding:6px 10px;border-radius:9999px;background:var(--brand-tint);color:var(--ink);margin-bottom:16px}
-.featured .tag{background:var(--sand);color:#13202a}
-.stack{display:grid;gap:24px}
+/* Daftar feature */
+.feature{display:grid;grid-template-columns:1fr;gap:40px;align-items:center;background:var(--brand-deep);color:#e6edf2;border-radius:20px;padding:32px 24px;overflow:hidden;position:relative}
+@media(min-width:860px){.feature{grid-template-columns:1.1fr .9fr;padding:56px 56px}}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:6px 10px;border-radius:9999px;background:var(--sand);color:#13202a;margin-bottom:16px}
+.tag.quiet{background:var(--brand-tint);color:var(--ink)}
+.feature h3{margin:0 0 6px;font:600 clamp(30px,4vw,44px)/1.25 var(--sans)}
+html[lang=en] .feature h3{font-family:var(--display);font-weight:400;letter-spacing:.03em}
+.feature .tagline{margin:0 0 16px;color:#a9c3d4;font-size:17px}
+.feature p{margin:0;max-width:32em}
+.points{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start}
+.points li::before{content:"";flex:none;width:14px;height:8px;margin-top:9px;background:var(--sand-light);clip-path:polygon(0 0,58% 0,100% 100%,42% 100%)}
+[dir=rtl] .points li::before{transform:scaleX(-1)}
+
+/* phone */
+.stage{display:flex;justify-content:center;perspective:1200px;padding:12px 0 28px}
+.phone{position:relative;width:min(270px,70vw);aspect-ratio:9/18.6;transform-style:preserve-3d;transform:rotateY(calc(var(--ty,16deg) + var(--px)*10deg)) rotateX(calc(7deg + var(--py)*-7deg));transition:transform .3s ease-out}
+[dir=rtl] .phone{--ty:-16deg}
+.phone .body{position:absolute;inset:0;border-radius:38px;background:#0b1218;border:2px solid #34495a;
+  box-shadow:1px 1px 0 #24435a,2px 2px 0 #24435a,3px 3px 0 #223f55,4px 4px 0 #223f55,5px 5px 0 #203b50,6px 6px 0 #203b50,7px 7px 0 #1e374b,8px 8px 0 #1e374b,9px 9px 0 #1c3446,10px 10px 0 #1c3446,26px 40px 60px rgba(0,0,0,.5)}
+[dir=rtl] .phone .body{box-shadow:-1px 1px 0 #24435a,-2px 2px 0 #24435a,-3px 3px 0 #223f55,-4px 4px 0 #223f55,-5px 5px 0 #203b50,-6px 6px 0 #203b50,-7px 7px 0 #1e374b,-8px 8px 0 #1e374b,-9px 9px 0 #1c3446,-10px 10px 0 #1c3446,-26px 40px 60px rgba(0,0,0,.5)}
+.screen{position:absolute;inset:9px;border-radius:30px;background:var(--surface);color:var(--ink);overflow:hidden;display:flex;flex-direction:column;font-family:var(--sans)}
+.notch{width:74px;height:18px;border-radius:9999px;background:#0b1218;margin:8px auto 4px;flex:none}
+.app-head{padding:8px 16px 10px;border-bottom:1px solid var(--line)}
+.app-head b{display:block;font:600 16px/22px var(--sans)}
+.app-head span{display:flex;align-items:center;gap:6px;font:400 12px/18px var(--mono);color:var(--ink-muted);direction:ltr;justify-content:flex-end}
+[dir=ltr] .app-head span{justify-content:flex-start}
+.chip{font:600 10px/1 var(--sans);padding:4px 7px;border-radius:9999px;background:var(--brand-tint);color:var(--brand-strong)}
+@media (prefers-color-scheme:dark){.chip{color:var(--steel-light)}}
+.panels{flex:1;position:relative}
+.panel{position:absolute;inset:0;padding:12px 14px;display:none;flex-direction:column;gap:8px}
+.panel.on{display:flex}
+.row{background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.row b{font:600 13px/18px var(--sans)}
+.row small{font:400 11px/16px var(--sans);color:var(--ink-muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tier{font:600 10px/1 var(--sans);padding:3px 7px;border-radius:9999px}
+.tier.gold{background:var(--sand);color:#13202a}
+.tier.blue{background:var(--brand);color:var(--on-brand)}
+.tier.silver{background:var(--line);color:var(--ink)}
+.bar-track{height:5px;border-radius:9999px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar-track i{display:block;height:100%;border-radius:9999px;background:var(--brand)}
+.bar-track i.warn{background:var(--sand)}
+.odo{align-items:center;justify-content:center;text-align:center;gap:6px}
+.gauge{width:150px;height:150px;border-radius:50%;border:8px solid var(--line);border-top-color:var(--brand);border-inline-start-color:var(--brand);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.gauge b{font:400 22px/1 var(--mono);direction:ltr}
+.gauge span{font:400 11px/1 var(--sans);color:var(--ink-muted)}
+.tabs{display:flex;border-top:1px solid var(--line);flex:none;padding:4px 6px 10px}
+.tabs button{flex:1;font:600 11px/1 var(--sans);padding:10px 2px;border:0;background:none;color:var(--ink-muted);cursor:pointer;border-radius:8px}
+.tabs button[aria-selected=true]{color:var(--brand);background:var(--brand-tint)}
+@media (prefers-color-scheme:dark){.tabs button[aria-selected=true]{color:var(--steel-light)}}
+
+/* coming soon */
+.soon{display:grid;gap:24px;grid-template-columns:1fr;margin-top:24px}
+@media(min-width:720px){.soon{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface-raised);border:1px solid var(--line);border-radius:16px;padding:28px 24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);border-color:var(--brand)}
+.card h3{margin:0 0 8px;font:600 22px/1.4 var(--sans)}
+.card p{margin:0;color:var(--ink-muted)}
 
 /* about */
-.about{background:var(--surface-raised);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.cols{display:grid;gap:32px}
+.about{background:var(--surface-raised);border-block:1px solid var(--line)}
+.cols{display:grid;gap:32px;grid-template-columns:1fr}
 @media(min-width:820px){.cols{grid-template-columns:repeat(3,1fr)}}
-.cols h3{font:600 18px/26px var(--sans);margin:0 0 8px}
+.cols svg{width:22px;height:22px;color:var(--brand);display:block;margin-bottom:14px}
+.cols h3{margin:0 0 6px;font:600 18px/1.5 var(--sans)}
 .cols p{margin:0;color:var(--ink-muted)}
-.cols .mark{width:18px;height:18px;color:var(--brand);margin-bottom:12px;display:block}
 
 /* contact */
-.contact-row{display:flex;flex-wrap:wrap;gap:16px}
-.mail{display:flex;flex-direction:column;gap:4px;background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:20px 24px;text-decoration:none;color:var(--ink);min-width:260px}
-.mail:hover{border-color:var(--brand)}
-.mail span{color:var(--ink-muted);font-size:14px}
-.mail b{font:400 17px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:var(--brand);direction:ltr;text-align:start}
+.mails{display:flex;flex-wrap:wrap;gap:16px}
+.mail{display:flex;flex-direction:column;gap:6px;background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:20px 24px;text-decoration:none;color:var(--ink);min-width:min(280px,100%);transition:border-color .2s,transform .2s}
+.mail:hover{border-color:var(--brand);transform:translateY(-2px)}
+.mail span{font-size:14px;line-height:20px;color:var(--ink-muted)}
+.mail b{font:400 17px/1.4 var(--mono);color:var(--brand);direction:ltr;text-align:start}
+[dir=rtl] .mail b{text-align:right}
 
 footer{border-top:1px solid var(--line);padding:32px 0;color:var(--ink-muted);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
-footer svg{height:20px;width:91px;color:var(--brand)}
+footer svg{height:20px;width:91px;color:var(--brand);display:block}
+
+/* reveal: one orchestrated entrance per section, only when JS is running */
+.js [data-reveal]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal].in{opacity:1;transform:none}
+.js .hero [data-reveal]{transition-delay:calc(var(--i,0)*110ms + 150ms)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .float,.sky i{animation:none}
+  .mark3d,.phone,.d1,.d2,.d3{transition:none}
+  .js [data-reveal]{opacity:1;transform:none;transition:none}
+}
 </style>
 </head>
 <body>
@@ -103,7 +188,7 @@ footer svg{height:20px;width:91px;color:var(--brand)}
   <symbol id="mark" viewBox="12 0 100 100"><path fill="currentColor" d="M20 10H64A40 40 0 0 1 64 90H20L32 73H64A23 23 0 0 0 64 27H32Z"/></symbol>
 </svg>
 
-<header>
+<header id="hdr">
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="دون التقنية"><svg role="img" aria-hidden="true"><use href="#lockup"/></svg></a>
     <nav>
@@ -116,66 +201,112 @@ footer svg{height:20px;width:91px;color:var(--brand)}
 </header>
 
 <main id="top">
-  <div class="hero">
-    <div class="wrap">
-      <svg class="lockup" role="img" aria-label="Dun · دون"><use href="#lockup"/></svg>
-      <h1 data-i18n="hero_title">تقنية عملية، تعمل بهدوء وثبات.</h1>
-      <p class="lead" data-i18n="hero_lead">دون التقنية شركة سعودية تبني منتجات تخدم الناس كما تخدمهم البنية التحتية: موثوقة، واضحة، وتؤدي عملها دون ضجيج.</p>
-      <a class="cta" href="#products" data-i18n="hero_cta">تعرّف على منتجاتنا</a>
+  <section class="hero" id="hero">
+    <div class="sky" aria-hidden="true">
+      <i style="left:8%;top:18%;animation-delay:0s"></i><i style="left:22%;top:34%;animation-delay:1.3s"></i>
+      <i style="left:41%;top:12%;animation-delay:2.1s"></i><i style="left:63%;top:22%;animation-delay:.6s"></i>
+      <i style="left:78%;top:40%;animation-delay:3.2s"></i><i style="left:90%;top:14%;animation-delay:1.9s"></i>
+      <i style="left:52%;top:44%;animation-delay:2.7s"></i>
     </div>
-  </div>
-
-  <section id="products">
+    <div class="dunes" aria-hidden="true">
+      <div class="d1"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#24435a" d="M0 190C150 120 300 110 470 160S820 250 1010 170 1150 130 1200 150V300H0Z"/><path fill="#1f3b50" d="M470 160C600 200 700 240 820 228L836 251C700 262 590 226 470 160Z"/></svg></div>
+      <div class="d2"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="#2e5875" d="M0 235C180 180 330 190 520 235S900 290 1200 205V300H0Z"/><path fill="#274c66" d="M520 235C640 262 760 276 900 262L916 285C770 296 640 276 520 235Z"/></svg></div>
+      <div class="d3"><svg viewBox="0 0 1200 300" preserveAspectRatio="none"><path fill="var(--surface)" d="M0 270C200 235 380 250 600 270S1010 262 1200 240V300H0Z"/></svg></div>
+    </div>
     <div class="wrap">
-      <p class="kicker" data-i18n="products_kicker">المنتجات</p>
-      <h2 data-i18n="products_title">ما نعمل عليه</h2>
-      <div class="grid">
-        <article class="card featured">
-          <span class="tag" data-i18n="daftar_tag">منتجنا الأول</span>
-          <h3 data-i18n="daftar_name">دفتر</h3>
-          <p class="sub" data-i18n="daftar_sub">سجل صيانة سيارتك في مكان واحد</p>
-          <p data-i18n="daftar_body">سجّل كل قطعة تُستبدل وكل زيارة للورشة، واعرف متى يحين موعد الفحص التالي. عند البيع أو الشراء، يبقى تاريخ السيارة موثّقًا وواضحًا للطرفين.</p>
-          <ul>
-            <li data-i18n="daftar_f1">تذكير بمواعيد الصيانة بحسب ما استبدلته فعلًا</li>
-            <li data-i18n="daftar_f2">قراءة عدّاد المسافة تلقائيًا عبر قارئ OBD</li>
-            <li data-i18n="daftar_f3">سجلات موثّقة من الورش المعتمدة</li>
-          </ul>
-        </article>
-        <div class="stack">
-          <article class="card">
-            <span class="tag" data-i18n="soon">قريبًا</span>
-            <h3 data-i18n="sohof_name">صحف</h3>
-            <p data-i18n="sohof_body">برنامج أكشاك الطباعة الذاتية مع الدفع المحلي، للمحلات والجامعات التي تريد خدمة طباعة دون عناء التشغيل.</p>
-          </article>
-          <article class="card">
-            <span class="tag" data-i18n="soon">قريبًا</span>
-            <h3>MacroMark</h3>
-            <p data-i18n="macro_body">تعامل مع سعراتك اليومية كميزانية، واحصل على اقتراحات لوجبات من مطاعم ووصفات وأطعمة تناسب ما تبقّى منها.</p>
-          </article>
+      <div>
+        <div data-reveal style="--i:0"><svg role="img" aria-label="Dun · دون" style="width:min(300px,64vw);height:auto;display:block;color:var(--steel-light);margin-bottom:36px" viewBox="-160 0 454 100"><use href="#lockup"/></svg></div>
+        <h1 data-reveal style="--i:1" data-i18n="hero_title">تقنية عملية، تعمل بهدوء وثبات.</h1>
+        <p class="lead" data-reveal style="--i:2" data-i18n="hero_lead">دون التقنية شركة سعودية تبني منتجات تخدم الناس كما تخدمهم البنية التحتية: موثوقة، واضحة، وتؤدي عملها دون ضجيج.</p>
+        <div class="actions" data-reveal style="--i:3">
+          <a class="btn primary" href="#products" data-i18n="hero_cta">تعرّف على منتجاتنا</a>
+          <a class="btn ghost" href="#contact" data-i18n="hero_cta2">تواصل معنا</a>
         </div>
+      </div>
+      <div class="hero-art" data-reveal style="--i:2">
+        <div class="float"><div class="mark3d" id="mark3d" aria-hidden="true"><div class="shadow"></div></div></div>
       </div>
     </div>
   </section>
 
-  <section id="about" class="about">
+  <section id="products">
     <div class="wrap">
-      <p class="kicker" data-i18n="about_kicker">من نحن</p>
-      <h2 data-i18n="about_title">نبني ما يُعتمد عليه</h2>
+      <h2 data-reveal data-i18n="products_title">ما نعمل عليه</h2>
+      <p class="sub" data-reveal style="--i:1" data-i18n="products_sub">نبدأ من مشكلة يومية حقيقية ونحلّها بأبسط طريقة تعمل. منتجنا الأول دفتر، وخلفه منتجان قيد الإعداد.</p>
+
+      <div class="feature" data-reveal style="--i:2">
+        <div>
+          <span class="tag" data-i18n="daftar_tag">منتجنا الأول</span>
+          <h3 data-i18n="daftar_name">دفتر</h3>
+          <p class="tagline" data-i18n="daftar_sub">سجل صيانة سيارتك في مكان واحد</p>
+          <p data-i18n="daftar_body">سجّل كل قطعة تُستبدل وكل زيارة للورشة، واعرف متى يحين موعد الفحص التالي. عند البيع أو الشراء، يبقى تاريخ السيارة موثّقًا وواضحًا للطرفين.</p>
+          <ul class="points">
+            <li data-i18n="daftar_f1">تذكير بمواعيد الصيانة بحسب ما استبدلته فعلًا</li>
+            <li data-i18n="daftar_f2">قراءة عدّاد المسافة تلقائيًا عبر قارئ OBD</li>
+            <li data-i18n="daftar_f3">سجلات موثّقة من الورش المعتمدة</li>
+          </ul>
+        </div>
+        <div class="stage" id="stage">
+          <div class="phone" id="phone" aria-label="عرض تفاعلي لتطبيق دفتر" data-i18n-aria="demo_aria">
+            <div class="body"></div>
+            <div class="screen">
+              <div class="notch"></div>
+              <div class="app-head">
+                <b data-i18n="car">كامري 2023</b>
+                <span><bdi id="odo">84,250</bdi> <i data-i18n="km">كم</i> <em class="chip">OBD</em></span>
+              </div>
+              <div class="panels">
+                <div class="panel on" id="p-records" role="tabpanel">
+                  <div class="row"><b data-i18n="r1_t">زيت المحرك + الفلتر</b><small><span class="tier gold" data-i18n="t_gold">موثّق</span><span data-i18n="r1_s">ورشة معتمدة</span><span class="m" style="font-family:var(--mono);direction:ltr">82,100 km</span></small></div>
+                  <div class="row"><b data-i18n="r2_t">بطارية جديدة</b><small><span class="tier blue" data-i18n="t_blue">ورشة محلية</span><span style="font-family:var(--mono);direction:ltr">76,400 km</span></small></div>
+                  <div class="row"><b data-i18n="r3_t">إطارات أمامية</b><small><span class="tier silver" data-i18n="t_silver">سجّلته أنت</span><span style="font-family:var(--mono);direction:ltr">71,300 km</span></small></div>
+                </div>
+                <div class="panel" id="p-reminders" role="tabpanel">
+                  <div class="row"><b data-i18n="m1_t">تغيير زيت المحرك</b><small><span data-i18n="m1_s">بعد 1,200 كم</span></small><div class="bar-track"><i style="width:86%"></i></div></div>
+                  <div class="row"><b data-i18n="m2_t">فلتر الهواء</b><small><span data-i18n="m2_s">بعد 5,750 كم</span></small><div class="bar-track"><i style="width:52%"></i></div></div>
+                  <div class="row"><b data-i18n="m3_t">سائل الفرامل</b><small><span data-i18n="m3_s">بعد 9 أشهر</span></small><div class="bar-track"><i class="warn" style="width:30%"></i></div></div>
+                </div>
+                <div class="panel odo" id="p-odo" role="tabpanel">
+                  <div class="gauge"><b id="odo2">84,250</b><span data-i18n="km">كم</span></div>
+                  <b data-i18n="o_t">يُقرأ تلقائيًا عبر قارئ OBD</b>
+                  <small style="justify-content:center" data-i18n="o_s">آخر قراءة: اليوم</small>
+                </div>
+              </div>
+              <div class="tabs" role="tablist">
+                <button role="tab" aria-selected="true" aria-controls="p-records" data-i18n="tab1">السجل</button>
+                <button role="tab" aria-selected="false" aria-controls="p-reminders" data-i18n="tab2">التذكيرات</button>
+                <button role="tab" aria-selected="false" aria-controls="p-odo" data-i18n="tab3">العدّاد</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="soon">
+        <div class="card" data-reveal style="--i:0"><span class="tag quiet" data-i18n="soon">قريبًا</span><h3 data-i18n="sohof_name">صحف</h3><p data-i18n="sohof_body">برنامج أكشاك الطباعة الذاتية مع الدفع المحلي، للمحلات والجامعات التي تريد خدمة طباعة دون عناء التشغيل.</p></div>
+        <div class="card" data-reveal style="--i:1"><span class="tag quiet" data-i18n="soon">قريبًا</span><h3>MacroMark</h3><p data-i18n="macro_body">تعامل مع سعراتك اليومية كميزانية، واحصل على اقتراحات لوجبات من مطاعم ووصفات وأطعمة تناسب ما تبقّى منها.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <h2 data-reveal data-i18n="about_title">نبني ما يُعتمد عليه</h2>
       <div class="cols">
-        <div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v1_t">عملية أولًا</h3><p data-i18n="v1_b">نبدأ من مشكلة يومية حقيقية، ونحلّها بأبسط طريقة تعمل.</p></div>
-        <div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v2_t">موثوقة كالبنية التحتية</h3><p data-i18n="v2_b">منتجاتنا مصممة لتعمل كل يوم دون أن تلفت الانتباه إليها.</p></div>
-        <div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v3_t">سعودية، بلغتين</h3><p data-i18n="v3_b">نصمم للعربية والإنجليزية بالقدر نفسه، ونبني للسوق السعودي من الداخل.</p></div>
+        <div data-reveal style="--i:0"><svg aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v1_t">عملية أولًا</h3><p data-i18n="v1_b">نبدأ من مشكلة يومية حقيقية، ونحلّها بأبسط طريقة تعمل.</p></div>
+        <div data-reveal style="--i:1"><svg aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v2_t">موثوقة كالبنية التحتية</h3><p data-i18n="v2_b">منتجاتنا مصممة لتعمل كل يوم دون أن تلفت الانتباه إليها.</p></div>
+        <div data-reveal style="--i:2"><svg aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v3_t">سعودية، بلغتين</h3><p data-i18n="v3_b">نصمم للعربية والإنجليزية بالقدر نفسه، ونبني للسوق السعودي من الداخل.</p></div>
       </div>
     </div>
   </section>
 
   <section id="contact">
     <div class="wrap">
-      <p class="kicker" data-i18n="contact_kicker">تواصل</p>
-      <h2 data-i18n="contact_title">يسعدنا أن نسمع منك</h2>
-      <div class="contact-row">
-        <a class="mail" href="mailto:basel@dun.sa"><span data-i18n="c1">باسل الطريقي · الشراكات والمنتجات</span><b>basel@dun.sa</b></a>
-        <a class="mail" href="mailto:nasser@dun.sa"><span data-i18n="c2">ناصر المسعود · المالية</span><b>nasser@dun.sa</b></a>
+      <h2 data-reveal data-i18n="contact_title">يسعدنا أن نسمع منك</h2>
+      <p class="sub" data-reveal style="--i:1" data-i18n="contact_sub">للشراكات، الاستفسارات، أو أي شيء يخص منتجاتنا.</p>
+      <div class="mails">
+        <a class="mail" href="mailto:basel@dun.sa" data-reveal style="--i:0"><span data-i18n="c1">باسل الطريقي · الشراكات والمنتجات</span><b>basel@dun.sa</b></a>
+        <a class="mail" href="mailto:nasser@dun.sa" data-reveal style="--i:1"><span data-i18n="c2">ناصر المسعود · المالية</span><b>nasser@dun.sa</b></a>
       </div>
     </div>
   </section>
@@ -189,46 +320,133 @@ footer svg{height:20px;width:91px;color:var(--brand)}
 </footer>
 
 <script>
-const EN = {
-  nav_products:"Products", nav_about:"About", nav_contact:"Contact",
-  hero_title:"Practical technology that works quietly.",
-  hero_lead:"Dun Tech is a Saudi company building products that serve people the way infrastructure does: reliable, clear, and without the noise.",
-  hero_cta:"See our products",
-  products_kicker:"Products", products_title:"What we're building",
-  daftar_tag:"Our first product", daftar_name:"Daftar · دفتر", daftar_sub:"Your car's maintenance record, in one place",
-  daftar_body:"Log every part replaced and every workshop visit, and know when the next check is due. When the car is sold, its history stays clear and verified for both sides.",
-  daftar_f1:"Service reminders based on what you actually replaced",
-  daftar_f2:"Odometer read automatically through an OBD reader",
-  daftar_f3:"Verified records from approved workshops",
-  soon:"Coming soon",
-  sohof_name:"Sohof · صحف",
-  sohof_body:"Software for self-service print kiosks with local payments, for shops and campuses that want a print service without the running hassle.",
-  macro_body:"Treat your daily calories as a budget and get meal suggestions from restaurants, recipes and groceries that fit what's left.",
-  about_kicker:"About", about_title:"We build what people can rely on",
-  v1_t:"Practical first", v1_b:"We start from a real everyday problem and solve it the simplest way that works.",
-  v2_t:"Reliable like infrastructure", v2_b:"Our products are made to work every day without drawing attention to themselves.",
-  v3_t:"Saudi and bilingual", v3_b:"We design for Arabic and English equally, and build for the Saudi market from the inside.",
-  contact_kicker:"Contact", contact_title:"We'd like to hear from you",
-  c1:"Basel Alteraigi · Partnerships and products", c2:"Nasser Almasoud · Finance",
-  footer:"© <span id=\"yr\"></span> Dun Tech. Saudi Arabia."
+(function(){
+"use strict";
+var EN={
+ nav_products:"Products",nav_about:"About",nav_contact:"Contact",
+ hero_title:"Practical technology that works quietly.",
+ hero_lead:"Dun Tech is a Saudi company building products that serve people the way infrastructure does: reliable, clear, and without the noise.",
+ hero_cta:"See our products",hero_cta2:"Contact us",
+ products_title:"What we're building",
+ products_sub:"We start from a real everyday problem and solve it the simplest way that works. Daftar is first; two more are on the way.",
+ daftar_tag:"Our first product",daftar_name:"Daftar",daftar_sub:"Your car's maintenance record, in one place",
+ daftar_body:"Log every part replaced and every workshop visit, and know when the next check is due. When the car is sold, its history stays clear and verified for both sides.",
+ daftar_f1:"Service reminders based on what you actually replaced",
+ daftar_f2:"Odometer read automatically through an OBD reader",
+ daftar_f3:"Verified records from approved workshops",
+ car:"Camry 2023",km:"km",tab1:"Records",tab2:"Reminders",tab3:"Odometer",
+ r1_t:"Engine oil + filter",t_gold:"Verified",r1_s:"Approved workshop",
+ r2_t:"New battery",t_blue:"Local workshop",r2_s:"Local workshop",
+ r3_t:"Front tyres",t_silver:"Self-logged",r3_s:"Logged by you",
+ m1_t:"Engine oil change",m1_s:"in 1,200 km",m2_t:"Air filter",m2_s:"in 5,750 km",m3_t:"Brake fluid",m3_s:"in 9 months",
+ o_t:"Read automatically through an OBD reader",o_s:"Last reading: today",
+ soon:"Coming soon",
+ sohof_name:"Sohof",sohof_body:"Software for self-service print kiosks with local payments, for shops and campuses that want a print service without the running hassle.",
+ macro_body:"Treat your daily calories as a budget and get meal suggestions from restaurants, recipes and groceries that fit what's left.",
+ about_title:"We build what people can rely on",
+ v1_t:"Practical first",v1_b:"We start from a real everyday problem and solve it the simplest way that works.",
+ v2_t:"Reliable like infrastructure",v2_b:"Our products are made to work every day without drawing attention to themselves.",
+ v3_t:"Saudi and bilingual",v3_b:"We design for Arabic and English equally, and build for the Saudi market from the inside.",
+ contact_title:"We'd like to hear from you",
+ contact_sub:"For partnerships, questions, or anything about our products.",
+ c1:"Basel Alteraigi · Partnerships and products",c2:"Nasser Almasoud · Finance",
+ footer:'© <span id="yr">2026</span> Dun Tech. Saudi Arabia.',
+ demo_aria:"Interactive demo of the Daftar app"
 };
-const nodes=[...document.querySelectorAll("[data-i18n]")];
-const AR=Object.fromEntries(nodes.map(n=>[n.dataset.i18n,n.innerHTML]));
-const btn=document.getElementById("lang");
+var root=document.documentElement,nodes=[].slice.call(document.querySelectorAll("[data-i18n]"));
+var AR={};nodes.forEach(function(n){AR[n.getAttribute("data-i18n")]=n.innerHTML});
+var ARaria=document.getElementById("phone").getAttribute("aria-label");
+var btn=document.getElementById("lang");
 function setLang(l){
-  const en=l==="en";
-  document.documentElement.lang=en?"en":"ar";
-  document.documentElement.dir=en?"ltr":"rtl";
-  nodes.forEach(n=>{const k=n.dataset.i18n; n.innerHTML=(en?EN:AR)[k]??AR[k];});
-  btn.textContent=en?"العربية":"English"; btn.lang=en?"ar":"en";
+  var en=l==="en";
+  root.lang=en?"en":"ar";root.dir=en?"ltr":"rtl";
+  nodes.forEach(function(n){var k=n.getAttribute("data-i18n");var v=(en?EN:AR)[k];if(v!=null)n.innerHTML=v});
+  document.getElementById("phone").setAttribute("aria-label",en?EN.demo_aria:ARaria);
+  btn.textContent=en?"العربية":"English";btn.lang=en?"ar":"en";
   document.title=en?"Dun Tech | دون التقنية":"دون التقنية | Dun Tech";
-  const y=document.getElementById("yr"); if(y) y.textContent=new Date().getFullYear();
+  var y=document.getElementById("yr");if(y)y.textContent=new Date().getFullYear();
   try{localStorage.setItem("lang",l)}catch(e){}
 }
-btn.addEventListener("click",()=>setLang(document.documentElement.lang==="en"?"ar":"en"));
-let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
-const q=new URLSearchParams(location.search).get("lang");
-setLang(q||saved||"ar");
+btn.addEventListener("click",function(){setLang(root.lang==="en"?"ar":"en")});
+var saved=null;try{saved=localStorage.getItem("lang")}catch(e){}
+var q=new URLSearchParams(location.search).get("lang");
+setLang(q==="en"||q==="ar"?q:(saved==="en"?"en":"ar"));
+
+/* header */
+var hdr=document.getElementById("hdr");
+function onScroll(){hdr.classList.toggle("scrolled",window.scrollY>24)}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* build the extruded mark */
+var m=document.getElementById("mark3d"),N=12;
+for(var i=0;i<N;i++){
+  var s=document.createElementNS("http://www.w3.org/2000/svg","svg");
+  s.setAttribute("viewBox","12 0 100 100");
+  var u=document.createElementNS("http://www.w3.org/2000/svg","use");
+  u.setAttribute("href","#mark");s.appendChild(u);
+  var t=i/(N-1);
+  s.style.transform="translateZ("+(i*3-(N-1)*1.5)+"px)";
+  s.style.color=i===N-1?"var(--steel-light)":(i>N-4?"var(--steel-mid)":"var(--brand-strong)");
+  if(i===N-1)s.style.filter="drop-shadow(0 0 18px rgba(141,184,211,.25))";
+  m.insertBefore(s,m.firstChild.nextSibling||null);
+}
+/* keep shadow at the back */
+m.insertBefore(m.querySelector(".shadow"),m.firstChild);
+
+/* pointer tilt with smoothing */
+var tx=0,ty=0,cx=0,cy=0,raf=null;
+function tick(){
+  cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+  root.style.setProperty("--px",cx.toFixed(4));root.style.setProperty("--py",cy.toFixed(4));
+  m.style.setProperty("--ry",(-22+cx*26)+"deg");m.style.setProperty("--rx",(8-cy*16)+"deg");
+  var ph=document.getElementById("phone");
+  ph.style.setProperty("--px",cx.toFixed(4));ph.style.setProperty("--py",cy.toFixed(4));
+  if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)raf=requestAnimationFrame(tick);else raf=null;
+}
+if(!reduce){
+  window.addEventListener("pointermove",function(e){
+    if(e.pointerType==="touch")return;
+    tx=(e.clientX/window.innerWidth-.5)*2;ty=(e.clientY/window.innerHeight-.5)*2;
+    if(!raf)raf=requestAnimationFrame(tick);
+  },{passive:true});
+}
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+[].forEach.call(document.querySelectorAll("[data-reveal]"),function(n){
+  if(n.closest(".hero"))requestAnimationFrame(function(){n.classList.add("in")});else io.observe(n);
+});
+
+/* tabs */
+var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+function selectTab(t){
+  tabs.forEach(function(b){var on=b===t;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;
+    document.getElementById(b.getAttribute("aria-controls")).classList.toggle("on",on)});
+  if(t.getAttribute("aria-controls")==="p-odo")countOdo();
+}
+tabs.forEach(function(b,i){
+  b.tabIndex=i===0?0:-1;
+  b.addEventListener("click",function(){selectTab(b)});
+  b.addEventListener("keydown",function(e){
+    var d=e.key==="ArrowLeft"?1:e.key==="ArrowRight"?-1:0;if(!d)return;
+    if(root.dir==="ltr")d=-d;
+    var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();selectTab(n);e.preventDefault();
+  });
+});
+
+/* odometer count-up */
+var odoDone=false;
+function countOdo(){
+  var el=document.getElementById("odo2");
+  if(reduce||odoDone){el.textContent="84,250";return}
+  odoDone=true;var a=84000,b=84250,t0=null;
+  function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400);p=1-Math.pow(1-p,3);
+    el.textContent=Math.round(a+(b-a)*p).toLocaleString("en-US");if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+})();
 </script>
 </body>
 </html>
