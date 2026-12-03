@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دون التقنية | Dun Tech</title>
+<meta name="description" content="دون التقنية شركة تقنية سعودية تبني منتجات عملية تعمل بهدوء وثبات، أولها دفتر: سجل صيانة سيارتك في مكان واحد.">
+<meta property="og:title" content="دون التقنية | Dun Tech">
+<meta property="og:description" content="شركة تقنية سعودية تبني منتجات عملية. Practical technology from Saudi Arabia.">
+<meta property="og:url" content="https://dun.sa/">
+<meta name="theme-color" content="#3c7193">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Dun Display";src:url(assets/DunDisplay-Regular.ttf) format("truetype");font-display:swap;unicode-range:U+0000-024F}
+:root{
+  --brand:#3c7193;--brand-strong:#2e5875;--brand-deep:#1c3547;--brand-tint:#e3edf3;--sand:#b8925a;
+  --surface:#fff;--surface-raised:#f4f7f9;--ink:#13202a;--ink-muted:#56656f;--line:#d6dee4;--on-brand:#fff;
+  --sans:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;--display:"Dun Display","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --brand:#6fa3c4;--brand-strong:#8db8d3;--brand-deep:#24435a;--brand-tint:#22394a;--sand:#d2b17c;
+  --surface:#0f171d;--surface-raised:#17232b;--ink:#e6edf2;--ink-muted:#98a7b1;--line:#2a3944;--on-brand:#0f171d}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface);color:var(--ink);font:400 16px/26px var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--brand)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brand-strong);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;color:var(--brand)}
+.brand svg{height:28px;width:127px}
+nav{display:flex;gap:24px;margin-inline-start:auto}
+nav a{color:var(--ink-muted);text-decoration:none;font-size:15px}
+nav a:hover{color:var(--ink)}
+.lang{font:600 14px/1 var(--sans);color:var(--brand);background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.lang:hover{border-color:var(--brand)}
+@media(max-width:600px){nav{display:none}.lang{margin-inline-start:auto}}
+
+/* hero */
+.hero{padding:88px 0 72px;border-bottom:1px solid var(--line)}
+.hero .lockup{color:var(--brand);width:min(440px,78vw);height:auto;display:block;margin-bottom:48px}
+[dir=ltr] .hero .lockup{margin-inline-start:-4px}
+h1{font:600 clamp(32px,5vw,48px)/1.25 var(--sans);margin:0 0 16px;letter-spacing:-.01em;max-width:18em}
+.lead{font-size:18px;line-height:30px;color:var(--ink-muted);margin:0;max-width:36em}
+.cta{display:inline-flex;align-items:center;gap:8px;margin-top:32px;background:var(--brand);color:var(--on-brand);text-decoration:none;font-weight:600;padding:12px 24px;border-radius:8px}
+.cta:hover{background:var(--brand-strong)}
+
+/* sections */
+section{padding:72px 0}
+.kicker{font:400 13px/1 var(--display);letter-spacing:.08em;color:var(--brand);margin:0 0 12px;text-transform:uppercase}
+[dir=rtl] .kicker{font-family:var(--sans);font-weight:600;letter-spacing:0;font-size:14px}
+h2{font:600 28px/36px var(--sans);margin:0 0 32px}
+
+/* products */
+.grid{display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:820px){.grid{grid-template-columns:1.4fr 1fr}}
+.card{background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:24px}
+@media(min-width:720px){.card{padding:32px}}
+.card h3{font:600 22px/30px var(--sans);margin:0 0 4px}
+.card .sub{color:var(--ink-muted);margin:0 0 16px}
+.card p{margin:0}
+.featured{background:var(--brand-deep);border-color:var(--brand-deep);color:#e6edf2}
+.featured .sub{color:#a9c3d4}
+.featured ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.featured li{display:flex;gap:12px;align-items:flex-start}
+.featured li::before{content:"";flex:none;width:14px;height:8px;margin-top:9px;background:var(--sand);clip-path:polygon(0 0,60% 0,100% 100%,40% 100%)}
+[dir=rtl] .featured li::before{transform:scaleX(-1)}
+.tag{display:inline-block;font:600 12px/1 var(--sans);padding:6px 10px;border-radius:9999px;background:var(--brand-tint);color:var(--ink);margin-bottom:16px}
+.featured .tag{background:var(--sand);color:#13202a}
+.stack{display:grid;gap:24px}
+
+/* about */
+.about{background:var(--surface-raised);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cols{display:grid;gap:32px}
+@media(min-width:820px){.cols{grid-template-columns:repeat(3,1fr)}}
+.cols h3{font:600 18px/26px var(--sans);margin:0 0 8px}
+.cols p{margin:0;color:var(--ink-muted)}
+.cols .mark{width:18px;height:18px;color:var(--brand);margin-bottom:12px;display:block}
+
+/* contact */
+.contact-row{display:flex;flex-wrap:wrap;gap:16px}
+.mail{display:flex;flex-direction:column;gap:4px;background:var(--surface-raised);border:1px solid var(--line);border-radius:12px;padding:20px 24px;text-decoration:none;color:var(--ink);min-width:260px}
+.mail:hover{border-color:var(--brand)}
+.mail span{color:var(--ink-muted);font-size:14px}
+.mail b{font:400 17px/1.4 "IBM Plex Mono",ui-monospace,monospace;color:var(--brand);direction:ltr;text-align:start}
+
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--ink-muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+footer svg{height:20px;width:91px;color:var(--brand)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="lockup" viewBox="-160 0 454 100"><g fill="currentColor" fill-rule="evenodd"><path d="M-150 10L-133 22V50A23 23 0 0 0 -87 50V22L-70 10V50A40 40 0 0 1 -150 50ZM-124.5 10H-107.5L-95.5 27H-112.5Z"/><g transform="translate(-60 0)"><path d="M70 10V69A21 21 0 0 1 49 90H6L18 73H49A4 4 0 0 0 53 69V60H25A25 25 0 0 1 25 10ZM53 27H25A8 8 0 0 0 25 43H53Z"/></g><path d="M20 10H64A40 40 0 0 1 64 90H20L32 73H64A23 23 0 0 0 64 27H32Z"/><path d="M114 10L131 22V50A23 23 0 0 0 177 50V22L194 10V50A40 40 0 0 1 114 50Z"/><path d="M204 90V50A40 40 0 0 1 284 50V90L267 78V50A23 23 0 0 0 221 50V78Z"/></g></symbol>
+  <symbol id="mark" viewBox="12 0 100 100"><path fill="currentColor" d="M20 10H64A40 40 0 0 1 64 90H20L32 73H64A23 23 0 0 0 64 27H32Z"/></symbol>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="دون التقنية"><svg role="img" aria-hidden="true"><use href="#lockup"/></svg></a>
+    <nav>
+      <a href="#products" data-i18n="nav_products">المنتجات</a>
+      <a href="#about" data-i18n="nav_about">من نحن</a>
+      <a href="#contact" data-i18n="nav_contact">تواصل</a>
+    </nav>
+    <button class="lang" id="lang" type="button" lang="en">English</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <svg class="lockup" role="img" aria-label="Dun · دون"><use href="#lockup"/></svg>
+      <h1 data-i18n="hero_title">تقنية عملية، تعمل بهدوء وثبات.</h1>
+      <p class="lead" data-i18n="hero_lead">دون التقنية شركة سعودية تبني منتجات تخدم الناس كما تخدمهم البنية التحتية: موثوقة، واضحة، وتؤدي عملها دون ضجيج.</p>
+      <a class="cta" href="#products" data-i18n="hero_cta">تعرّف على منتجاتنا</a>
+    </div>
+  </div>
+
+  <section id="products">
+    <div class="wrap">
+      <p class="kicker" data-i18n="products_kicker">المنتجات</p>
+      <h2 data-i18n="products_title">ما نعمل عليه</h2>
+      <div class="grid">
+        <article class="card featured">
+          <span class="tag" data-i18n="daftar_tag">منتجنا الأول</span>
+          <h3 data-i18n="daftar_name">دفتر</h3>
+          <p class="sub" data-i18n="daftar_sub">سجل صيانة سيارتك في مكان واحد</p>
+          <p data-i18n="daftar_body">سجّل كل قطعة تُستبدل وكل زيارة للورشة، واعرف متى يحين موعد الفحص التالي. عند البيع أو الشراء، يبقى تاريخ السيارة موثّقًا وواضحًا للطرفين.</p>
+          <ul>
+            <li data-i18n="daftar_f1">تذكير بمواعيد الصيانة بحسب ما استبدلته فعلًا</li>
+            <li data-i18n="daftar_f2">قراءة عدّاد المسافة تلقائيًا عبر قارئ OBD</li>
+            <li data-i18n="daftar_f3">سجلات موثّقة من الورش المعتمدة</li>
+          </ul>
+        </article>
+        <div class="stack">
+          <article class="card">
+            <span class="tag" data-i18n="soon">قريبًا</span>
+            <h3 data-i18n="sohof_name">صحف</h3>
+            <p data-i18n="sohof_body">برنامج أكشاك الطباعة الذاتية مع الدفع المحلي، للمحلات والجامعات التي تريد خدمة طباعة دون عناء التشغيل.</p>
+          </article>
+          <article class="card">
+            <span class="tag" data-i18n="soon">قريبًا</span>
+            <h3>MacroMark</h3>
+            <p data-i18n="macro_body">تعامل مع سعراتك اليومية كميزانية، واحصل على اقتراحات لوجبات من مطاعم ووصفات وأطعمة تناسب ما تبقّى منها.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <p class="kicker" data-i18n="about_kicker">من نحن</p>
+      <h2 data-i18n="about_title">نبني ما يُعتمد عليه</h2>
+      <div class="cols">
+        <div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v1_t">عملية أولًا</h3><p data-i18n="v1_b">نبدأ من مشكلة يومية حقيقية، ونحلّها بأبسط طريقة تعمل.</p></div>
+        <div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v2_t">موثوقة كالبنية التحتية</h3><p data-i18n="v2_b">منتجاتنا مصممة لتعمل كل يوم دون أن تلفت الانتباه إليها.</p></div>
+        <div><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><h3 data-i18n="v3_t">سعودية، بلغتين</h3><p data-i18n="v3_b">نصمم للعربية والإنجليزية بالقدر نفسه، ونبني للسوق السعودي من الداخل.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <p class="kicker" data-i18n="contact_kicker">تواصل</p>
+      <h2 data-i18n="contact_title">يسعدنا أن نسمع منك</h2>
+      <div class="contact-row">
+        <a class="mail" href="mailto:basel@dun.sa"><span data-i18n="c1">باسل الطريقي · الشراكات والمنتجات</span><b>basel@dun.sa</b></a>
+        <a class="mail" href="mailto:nasser@dun.sa"><span data-i18n="c2">ناصر المسعود · المالية</span><b>nasser@dun.sa</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <svg aria-hidden="true"><use href="#lockup"/></svg>
+    <span data-i18n="footer">© <span id="yr">2026</span> دون التقنية. المملكة العربية السعودية.</span>
+  </div>
+</footer>
+
+<script>
+const EN = {
+  nav_products:"Products", nav_about:"About", nav_contact:"Contact",
+  hero_title:"Practical technology that works quietly.",
+  hero_lead:"Dun Tech is a Saudi company building products that serve people the way infrastructure does: reliable, clear, and without the noise.",
+  hero_cta:"See our products",
+  products_kicker:"Products", products_title:"What we're building",
+  daftar_tag:"Our first product", daftar_name:"Daftar · دفتر", daftar_sub:"Your car's maintenance record, in one place",
+  daftar_body:"Log every part replaced and every workshop visit, and know when the next check is due. When the car is sold, its history stays clear and verified for both sides.",
+  daftar_f1:"Service reminders based on what you actually replaced",
+  daftar_f2:"Odometer read automatically through an OBD reader",
+  daftar_f3:"Verified records from approved workshops",
+  soon:"Coming soon",
+  sohof_name:"Sohof · صحف",
+  sohof_body:"Software for self-service print kiosks with local payments, for shops and campuses that want a print service without the running hassle.",
+  macro_body:"Treat your daily calories as a budget and get meal suggestions from restaurants, recipes and groceries that fit what's left.",
+  about_kicker:"About", about_title:"We build what people can rely on",
+  v1_t:"Practical first", v1_b:"We start from a real everyday problem and solve it the simplest way that works.",
+  v2_t:"Reliable like infrastructure", v2_b:"Our products are made to work every day without drawing attention to themselves.",
+  v3_t:"Saudi and bilingual", v3_b:"We design for Arabic and English equally, and build for the Saudi market from the inside.",
+  contact_kicker:"Contact", contact_title:"We'd like to hear from you",
+  c1:"Basel Alteraigi · Partnerships and products", c2:"Nasser Almasoud · Finance",
+  footer:"© <span id=\"yr\"></span> Dun Tech. Saudi Arabia."
+};
+const nodes=[...document.querySelectorAll("[data-i18n]")];
+const AR=Object.fromEntries(nodes.map(n=>[n.dataset.i18n,n.innerHTML]));
+const btn=document.getElementById("lang");
+function setLang(l){
+  const en=l==="en";
+  document.documentElement.lang=en?"en":"ar";
+  document.documentElement.dir=en?"ltr":"rtl";
+  nodes.forEach(n=>{const k=n.dataset.i18n; n.innerHTML=(en?EN:AR)[k]??AR[k];});
+  btn.textContent=en?"العربية":"English"; btn.lang=en?"ar":"en";
+  document.title=en?"Dun Tech | دون التقنية":"دون التقنية | Dun Tech";
+  const y=document.getElementById("yr"); if(y) y.textContent=new Date().getFullYear();
+  try{localStorage.setItem("lang",l)}catch(e){}
+}
+btn.addEventListener("click",()=>setLang(document.documentElement.lang==="en"?"ar":"en"));
+let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
+const q=new URLSearchParams(location.search).get("lang");
+setLang(q||saved||"ar");
+</script>
+</body>
+</html>
